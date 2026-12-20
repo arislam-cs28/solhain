@@ -15,6 +15,12 @@ const app = new App({
 });
 
 (async ()=> {
+    app.event('member_joined_channel', async ({event, say}) => {
+        if (event.channel===process.env.CHANNEL_ID){
+            await say(`hey there, <@${event.user}>! i'm solhain, arisha's bot here. so happy to meet you! drop your favorite color in chat and have fun here :D`)
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info("Solhain is trying her best! | Slack bot is running.")
