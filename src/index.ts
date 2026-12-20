@@ -14,6 +14,7 @@ const app = new App({
 });
 
 (async () => {
+  // member joining recognition
   app.event("member_joined_channel", async ({ event, say }) => {
     if (event.channel === process.env.CHANNEL_ID) {
       await say(
@@ -22,14 +23,55 @@ const app = new App({
     }
   });
 
+  // keywords and phrases that solhain can recognize
   app.message(/light_blue_heart|🩵/, async ({ message, say }) => {
-    console.log("a")
     if (
       "text" in message &&
       message.channel === process.env.CHANNEL_ID &&
       message.subtype === undefined
     ) {
       await say(`whoa, love the emoji choice :eyes:?`);
+    }
+  });
+
+  app.message(/^solhain$/, async ({message, say}) => {
+    if (
+      "text" in message &&
+      message.channel === process.env.CHANNEL_ID &&
+      message.subtype === undefined
+    ) {
+      await say(`did someone call me?`);
+    }
+  });
+
+  app.message(/^college/, async ({message, say}) => {
+    if (
+      "text" in message &&
+      message.channel === process.env.CHANNEL_ID &&
+      message.subtype === undefined
+    ) {
+      await say(`censor that to cxllege, please. i still censor acxdemy from my acxdemy days. never again.`);
+    }
+  });
+
+  app.message("scobarthyus", async ({message, say}) => {
+    if (
+      "text" in message &&
+      message.channel === process.env.CHANNEL_ID &&
+      message.subtype === undefined
+    ) {
+      await say(`i remember scobarthyus. reminds me of my pet slime. is he still alive?`);
+    }
+  });
+
+  app.message(/die solhain/i, async ({message, say}) => {
+    if (
+      "text" in message &&
+      message.channel === process.env.CHANNEL_ID &&
+      message.subtype === undefined
+    ) {
+      await say(`whoaaaa ok there i've already survived a few assassination attempts i can do another smh`);
+      await say(`people rlly say anything these days, <@${message.user}>`)
     }
   });
 
