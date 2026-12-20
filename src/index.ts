@@ -65,13 +65,43 @@ const app = new App({
   });
 
   app.message(/die solhain/i, async ({message, say}) => {
+    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     if (
       "text" in message &&
       message.channel === process.env.CHANNEL_ID &&
       message.subtype === undefined
     ) {
       await say(`whoaaaa ok there i've already survived a few assassination attempts i can do another smh`);
+      await sleep(3000);
       await say(`people rlly say anything these days, <@${message.user}>`)
+    }
+  });
+
+  app.message("pfp", async ({message, say}) => {
+    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    if (
+      "text" in message &&
+      message.channel === process.env.CHANNEL_ID &&
+      message.subtype === undefined
+    ) {
+      await say(`i havent updated my pfp in a while. still a photo from my acxdemy days`);
+      await sleep(5000);
+      await say(`do NOT look like that anymore`);
+    }
+  });
+
+  app.message(/cheesecake|tiramisu|biryani|hot chocolate|rice|breakfast|dinner|lunch|snack/, async ({message, say}) => {
+    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    if (
+      "text" in message &&
+      message.channel === process.env.CHANNEL_ID &&
+      message.subtype === undefined
+    ) {
+      await say(`i want food too yo`);
+      await sleep(3000);
+      await say(`used to have to fight ppl to get the last egg in rijkmond hall's dining line`)
+      await sleep(2000);
+      await say(`pls pls pls give smth :pleading: <@${message.user}>`)
     }
   });
 
