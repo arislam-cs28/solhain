@@ -14,6 +14,8 @@ const app = new App({
 });
 
 (async () => {
+  const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
   // member joining recognition
   app.event("member_joined_channel", async ({ event, say }) => {
     if (event.channel === process.env.CHANNEL_ID) {
@@ -65,7 +67,6 @@ const app = new App({
   });
 
   app.message(/die solhain/i, async ({message, say}) => {
-    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     if (
       "text" in message &&
       message.channel === process.env.CHANNEL_ID &&
@@ -78,7 +79,6 @@ const app = new App({
   });
 
   app.message("pfp", async ({message, say}) => {
-    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     if (
       "text" in message &&
       message.channel === process.env.CHANNEL_ID &&
@@ -91,7 +91,6 @@ const app = new App({
   });
 
   app.message(/cheesecake|tiramisu|biryani|hot chocolate|rice|breakfast|dinner|lunch|snack/, async ({message, say}) => {
-    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     if (
       "text" in message &&
       message.channel === process.env.CHANNEL_ID &&
@@ -101,9 +100,11 @@ const app = new App({
       await sleep(3000);
       await say(`used to have to fight ppl to get the last egg in rijkmond hall's dining line`)
       await sleep(2000);
-      await say(`pls pls pls give smth :pleading: <@${message.user}>`)
+      await say(`pls pls pls give smth :pleading: <@${message.user}>?`)
     }
   });
+
+  // creating app commands
 
   await app.start(process.env.PORT || 3000);
 
