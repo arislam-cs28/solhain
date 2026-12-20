@@ -1,0 +1,41 @@
+{
+    "compilerOptions":{
+        // file layout
+        "rootDir":"./src",
+        "outDir":"./dist",
+
+        // env settings
+        "module":"nodenext",
+        "target":"esnext",
+        // "types" : [],
+        // nodejs specific:
+        "lib":["esnext"],
+        "types":["node"],
+        // and npm install -D @types/node
+
+        "sourceMap":true,
+        "declaration":true,
+        "declarationMap": true,
+
+        // typechecking options
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+
+        //"noImplicitReturns": true,
+        //"noImplicitOverride": true,
+        //"noUnusedLocals": true,
+        //"noUnusedParameters": true,
+        //"noFallthroughCasesInSwitch": true,
+        //"noPropertyAccessFromIndexSignature": true,
+
+        // recommended options
+        "strict": true,
+        "jsx":"react-jsx",
+        "verbatimModuleSyntax": true,
+        "isolatedModules": true,
+        "noUncheckedSideEffectImports": true,
+        "moduleDetection":"force",
+        "skipLibCheck": true
+    },
+    "include":["src"]
+}
