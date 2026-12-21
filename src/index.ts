@@ -91,10 +91,10 @@ app.message("pfp", async ({ message, say }) => {
     message.subtype === undefined
   ) {
     await say(
-      `i havent updated my pfp in a while. still a photo from my acxdemy days`,
+      `i might honestly change my pfp one of these days. it's still a photo from my academy days`,
     );
-    await sleep(5000);
-    await say(`do NOT look like that anymore`);
+    await sleep(3000);
+    await say(`i do NOT look like that anymore`);
   }
 });
 
